@@ -1,0 +1,2272 @@
+{
+ "claim": "In 2015 I moved from Kraków to London. If I had stayed in Kraków, I would have spent at least 500 more days with my parents by now.",
+ "architecture": "team",
+ "seconds": 142,
+ "usd_at_api_prices": 1.115,
+ "models": {
+  "lead": "claude-opus-5-6",
+  "reviewer": "claude-opus-5-6",
+  "researcher": "claude-haiku-5-5",
+  "stand-in": "claude-haiku-5-5"
+ },
+ "label": "UNDECIDED",
+ "p_claim": 0.473,
+ "low": 0.086,
+ "high": 0.793,
+ "p_by_model": {
+  "weekly_habit": 0.473,
+  "changing_habit": 0.426
+ },
+ "depends_most_on": "long_run (changing_habit)",
+ "programs": {
+  "weekly_habit": {
+   "name": "weekly_habit",
+   "idea": "Had you stayed, the weekly lunch habit plus holidays and extras continues, drifting slowly, with possible added days if you had children there or a parent needed help. Subtract about 23 days a year from London. A day is any calendar day with an in-person meeting; both lives lose days in 2020-21. Leaves out moving elsewhere later.",
+   "decisions": [
+    {
+     "name": "stay",
+     "actual": 0.0,
+     "alternative": 1.0
+    }
+   ],
+   "inputs": [
+    {
+     "name": "first_part",
+     "kind": "uniform",
+     "params": [
+      0.02,
+      0.98
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "fraction of 2015 left after the move; month unknown"
+    },
+    {
+     "name": "weekly_days",
+     "kind": "lognormal",
+     "params": [
+      48.0,
+      0.15
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "stated",
+     "why": "days per year from about once a week, less some missed weeks"
+    },
+    {
+     "name": "extra_days",
+     "kind": "lognormal",
+     "params": [
+      10.0,
+      0.7
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "days per year for holidays, birthdays, errands beyond the weekly lunch; person did not know"
+    },
+    {
+     "name": "drift",
+     "kind": "normal",
+     "params": [
+      0.0,
+      0.025
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "yearly change in log contact rate; no longitudinal evidence found, so either direction"
+    },
+    {
+     "name": "child",
+     "kind": "bernoulli",
+     "params": [
+      0.35
+     ],
+     "per_step": false,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "whether children would have come in Kraków; none in real life, person unsure"
+    },
+    {
+     "name": "child_start",
+     "kind": "uniform",
+     "params": [
+      1.0,
+      12.0
+     ],
+     "per_step": false,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "years after 2015 when a child would have arrived"
+    },
+    {
+     "name": "child_days",
+     "kind": "lognormal",
+     "params": [
+      30.0,
+      0.8
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "added days per year with grandparents if a child"
+    },
+    {
+     "name": "help",
+     "kind": "bernoulli",
+     "params": [
+      0.2
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "whether a parent, now 71 and 74, had needs that would have drawn more visits"
+    },
+    {
+     "name": "help_start",
+     "kind": "uniform",
+     "params": [
+      3.0,
+      12.0
+     ],
+     "per_step": false,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "years after 2015 when need began"
+    },
+    {
+     "name": "help_days",
+     "kind": "lognormal",
+     "params": [
+      30.0,
+      0.8
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "added days per year if help was needed"
+    },
+    {
+     "name": "away_days",
+     "kind": "lognormal",
+     "params": [
+      23.0,
+      0.15
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "stated",
+     "why": "three visits of about 6 days plus a 5-day visit; recall error"
+    },
+    {
+     "name": "covid_near",
+     "kind": "uniform",
+     "params": [
+      0.5,
+      1.0
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "share of usual days kept in 2020-21 living in the same city"
+    },
+    {
+     "name": "covid_away",
+     "kind": "uniform",
+     "params": [
+      0.2,
+      1.0
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "share of usual days kept in 2020-21 from London"
+    },
+    {
+     "name": "luck_year",
+     "kind": "lognormal",
+     "params": [
+      1.0,
+      0.15
+     ],
+     "per_step": true,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "year to year variation, multiplier"
+    }
+   ],
+   "series": [
+    {
+     "name": "covid",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis": "judgement",
+     "why": "marks 2020 and 2021"
+    }
+   ],
+   "before": [],
+   "steps": 12,
+   "states": [
+    {
+     "name": "near_rate",
+     "initial": "weekly_days + extra_days",
+     "update": "min(300, (weekly_days + extra_days)*exp(drift*t) + (child_days if child > 0.5 and t >= child_start else 0) + (help_days if help > 0.5 and t >= help_start else 0))*(covid_near if covid > 0.5 else 1)"
+    },
+    {
+     "name": "away_rate",
+     "initial": "away_days",
+     "update": "away_days*(covid_away if covid > 0.5 else 1)"
+    },
+    {
+     "name": "days",
+     "initial": "0",
+     "update": "days + min(365, (near_rate if stay > 0.5 else away_rate)*luck_year)*(first_part if t < 0.5 else 1)"
+    }
+   ],
+   "after": [
+    {
+     "name": "total",
+     "expr": "days"
+    }
+   ],
+   "facts": [],
+   "claim": "total - actual_total >= 500",
+   "outcome": "total",
+   "plot": "days",
+   "x_start": 2015.0,
+   "x_step": 1,
+   "unit": "days"
+  },
+  "changing_habit": {
+   "name": "changing_habit",
+   "idea": "Rival: the visiting habit is not fixed. It starts near weekly but wanders from year to year and is slowly pulled toward a long-run level typical of Polish families living close by, which varies widely. Children and help are covered by that wandering, not modelled separately. A day is any calendar day with a meeting.",
+   "decisions": [
+    {
+     "name": "stay",
+     "actual": 0.0,
+     "alternative": 1.0
+    }
+   ],
+   "inputs": [
+    {
+     "name": "first_part",
+     "kind": "uniform",
+     "params": [
+      0.02,
+      0.98
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "fraction of 2015 left after the move"
+    },
+    {
+     "name": "start_rate",
+     "kind": "lognormal",
+     "params": [
+      56.0,
+      0.18
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "stated",
+     "why": "days per year from about weekly lunches plus a few extras"
+    },
+    {
+     "name": "long_run",
+     "kind": "lognormal",
+     "params": [
+      70.0,
+      0.7
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "cbos_2019_weekly_parents_by_family_spread",
+     "why": "days per year; 77% meet parents at least weekly when family is close, which fits a median near 70 with a wide spread; survey covers all adults so spread kept wide"
+    },
+    {
+     "name": "pull",
+     "kind": "uniform",
+     "params": [
+      0.0,
+      0.25
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "share of the gap to the long-run level closed each year"
+    },
+    {
+     "name": "shock",
+     "kind": "normal",
+     "params": [
+      0.0,
+      0.15
+     ],
+     "per_step": true,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "lasting yearly change in log visiting rate"
+    },
+    {
+     "name": "away_days",
+     "kind": "lognormal",
+     "params": [
+      23.0,
+      0.15
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "stated",
+     "why": "days per year from London, with recall error"
+    },
+    {
+     "name": "covid_near",
+     "kind": "uniform",
+     "params": [
+      0.5,
+      1.0
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "share of days kept in 2020-21 in the same city"
+    },
+    {
+     "name": "covid_away",
+     "kind": "uniform",
+     "params": [
+      0.2,
+      1.0
+     ],
+     "per_step": false,
+     "uncertainty": "ignorance",
+     "basis": "judgement",
+     "why": "share of days kept in 2020-21 from London"
+    },
+    {
+     "name": "luck_year",
+     "kind": "lognormal",
+     "params": [
+      1.0,
+      0.1
+     ],
+     "per_step": true,
+     "uncertainty": "luck",
+     "basis": "judgement",
+     "why": "one-off yearly variation, multiplier"
+    }
+   ],
+   "series": [
+    {
+     "name": "covid",
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis": "judgement",
+     "why": "marks 2020 and 2021"
+    }
+   ],
+   "before": [],
+   "steps": 12,
+   "states": [
+    {
+     "name": "log_rate",
+     "initial": "log(start_rate)",
+     "update": "log_rate + ((pull*(log(long_run) - log_rate) + shock) if t > 0.5 else 0)"
+    },
+    {
+     "name": "days",
+     "initial": "0",
+     "update": "days + min(365, (exp(log_rate)*(covid_near if covid > 0.5 else 1) if stay > 0.5 else away_days*(covid_away if covid > 0.5 else 1))*luck_year)*(first_part if t < 0.5 else 1)"
+    }
+   ],
+   "after": [
+    {
+     "name": "total",
+     "expr": "days"
+    }
+   ],
+   "facts": [],
+   "claim": "total - actual_total >= 500",
+   "outcome": "total",
+   "plot": "days",
+   "x_start": 2015.0,
+   "x_step": 1,
+   "unit": "days"
+  }
+ },
+ "results": {
+  "weekly_habit": {
+   "p_claim": 0.473,
+   "p_claim_before_using_facts": 0.473,
+   "outcome": {
+    "actual": [
+     200.7,
+     248.3,
+     305.7
+    ],
+    "alternative": [
+     524.4,
+     736.0,
+     1117.0
+    ],
+    "difference": [
+     271.0,
+     484.7,
+     867.5
+    ]
+   },
+   "effective_worlds": 20000,
+   "log_evidence": null,
+   "fact_checks": [],
+   "influence": [
+    {
+     "input": "drift",
+     "p_if_low": 0.276,
+     "p_if_high": 0.697,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "extra_days",
+     "p_if_low": 0.313,
+     "p_if_high": 0.692,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "weekly_days",
+     "p_if_low": 0.309,
+     "p_if_high": 0.66,
+     "uncertainty": "ignorance",
+     "basis": "stated"
+    },
+    {
+     "input": "child",
+     "p_if_low": 0.362,
+     "p_if_high": 0.674,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    },
+    {
+     "input": "help",
+     "p_if_low": 0.423,
+     "p_if_high": 0.671,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "away_days",
+     "p_if_low": 0.547,
+     "p_if_high": 0.403,
+     "uncertainty": "ignorance",
+     "basis": "stated"
+    },
+    {
+     "input": "child_days",
+     "p_if_low": 0.408,
+     "p_if_high": 0.534,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "child_start",
+     "p_if_low": 0.527,
+     "p_if_high": 0.407,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    },
+    {
+     "input": "luck_year",
+     "p_if_low": 0.43,
+     "p_if_high": 0.518,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    },
+    {
+     "input": "covid_near",
+     "p_if_low": 0.432,
+     "p_if_high": 0.513,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "help_start",
+     "p_if_low": 0.503,
+     "p_if_high": 0.435,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    },
+    {
+     "input": "covid_away",
+     "p_if_low": 0.495,
+     "p_if_high": 0.445,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "help_days",
+     "p_if_low": 0.447,
+     "p_if_high": 0.496,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "first_part",
+     "p_if_low": 0.446,
+     "p_if_high": 0.488,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    }
+   ],
+   "all_values_p10_p50_p90": {
+    "near_rate": {
+     "actual": [
+      43.9,
+      73.75,
+      136.4
+     ],
+     "alternative": [
+      43.9,
+      73.75,
+      136.4
+     ]
+    },
+    "away_rate": {
+     "actual": [
+      18.92,
+      22.99,
+      27.81
+     ],
+     "alternative": [
+      18.92,
+      22.99,
+      27.81
+     ]
+    },
+    "days": {
+     "actual": [
+      200.7,
+      248.3,
+      305.7
+     ],
+     "alternative": [
+      524.4,
+      736.0,
+      1117.0
+     ]
+    },
+    "total": {
+     "actual": [
+      200.7,
+      248.3,
+      305.7
+     ],
+     "alternative": [
+      524.4,
+      736.0,
+      1117.0
+     ]
+    }
+   }
+  },
+  "changing_habit": {
+   "p_claim": 0.426,
+   "p_claim_before_using_facts": 0.426,
+   "outcome": {
+    "actual": [
+     200.5,
+     247.0,
+     302.8
+    ],
+    "alternative": [
+     417.0,
+     692.9,
+     1204.0
+    ],
+    "difference": [
+     163.9,
+     445.4,
+     954.9
+    ]
+   },
+   "effective_worlds": 20000,
+   "log_evidence": null,
+   "fact_checks": [],
+   "influence": [
+    {
+     "input": "long_run",
+     "p_if_low": 0.086,
+     "p_if_high": 0.793,
+     "uncertainty": "ignorance",
+     "basis": "cbos_2019_weekly_parents_by_family_spread"
+    },
+    {
+     "input": "shock",
+     "p_if_low": 0.234,
+     "p_if_high": 0.63,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    },
+    {
+     "input": "start_rate",
+     "p_if_low": 0.325,
+     "p_if_high": 0.535,
+     "uncertainty": "ignorance",
+     "basis": "stated"
+    },
+    {
+     "input": "pull",
+     "p_if_low": 0.362,
+     "p_if_high": 0.476,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "away_days",
+     "p_if_low": 0.48,
+     "p_if_high": 0.377,
+     "uncertainty": "ignorance",
+     "basis": "stated"
+    },
+    {
+     "input": "covid_near",
+     "p_if_low": 0.397,
+     "p_if_high": 0.457,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "first_part",
+     "p_if_low": 0.404,
+     "p_if_high": 0.448,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "covid_away",
+     "p_if_low": 0.447,
+     "p_if_high": 0.403,
+     "uncertainty": "ignorance",
+     "basis": "judgement"
+    },
+    {
+     "input": "luck_year",
+     "p_if_low": 0.407,
+     "p_if_high": 0.445,
+     "uncertainty": "luck",
+     "basis": "judgement"
+    }
+   ],
+   "all_values_p10_p50_p90": {
+    "log_rate": {
+     "actual": [
+      3.407,
+      4.171,
+      4.954
+     ],
+     "alternative": [
+      3.407,
+      4.171,
+      4.954
+     ]
+    },
+    "days": {
+     "actual": [
+      200.5,
+      247.0,
+      302.8
+     ],
+     "alternative": [
+      417.0,
+      692.9,
+      1204.0
+     ]
+    },
+    "total": {
+     "actual": [
+      200.5,
+      247.0,
+      302.8
+     ],
+     "alternative": [
+      417.0,
+      692.9,
+      1204.0
+     ]
+    }
+   }
+  }
+ },
+ "evidence": {
+  "cbos_2019_weekly_by_family_spread": {
+   "name": "cbos_2019_weekly_by_family_spread",
+   "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+   "quote": "dorosłymi dziećmi mieszkającymi osobno 69 42 29",
+   "values": {
+    "adult_children_apart_weekly_family_close_pct": 69.0,
+    "adult_children_apart_weekly_family_dispersed_nationally_pct": 42.0,
+    "adult_children_apart_weekly_family_dispersed_abroad_pct": 29.0
+   },
+   "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ (all ages) who have that relative and keep at least sporadic contact: % who meet them at least once a week ('co najmniej raz w tygodniu'), split by respondent's description of family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Row = adult children living separately (dorosłe dzieci mieszkające osobno). Not restricted to age 25-50 or to same-city residence."
+  },
+  "cbos_2019_weekly_national_adult_children": {
+   "name": "cbos_2019_weekly_national_adult_children",
+   "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+   "quote": "niemal tyle samo – z dorosłymi dziećmi mieszkającymi osobno (59%)",
+   "values": {
+    "adult_children_apart_weekly_all_pct": 59.0
+   },
+   "meaning": "CBOS 2019 (K 061/19), Poland, adults who have that relative and keep at least sporadic contact: % who meet adult children living separately at least once a week (all respondents, no residence or age filter). Not restricted to ages 25-50 or to same-city residence. Daily and 'several times a week' shares are not reported."
+  },
+  "cbos_2019_weekly_parents_by_family_spread": {
+   "name": "cbos_2019_weekly_parents_by_family_spread",
+   "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+   "quote": "rodzicami 77 54 65",
+   "values": {
+    "parents_weekly_family_close_pct": 77.0,
+    "parents_weekly_family_dispersed_nationally_pct": 54.0,
+    "parents_weekly_family_dispersed_abroad_pct": 65.0
+   },
+   "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ who have parents and keep at least sporadic contact: % who meet parents at least once a week, split by family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Not restricted to ages 25-50 or to same-city residence; parents are not necessarily living apart."
+  },
+  "share_weekly_contact_covid": {
+   "name": "share_weekly_contact_covid",
+   "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+   "quote": "at least weekly contact with their non-coresident children before (88.6%) and during COVID-19 (94.3%)",
+   "values": {
+    "pre_covid_at_least_weekly_pct": 88.6,
+    "during_covid_at_least_weekly_pct": 94.3
+   },
+   "meaning": "Percent of SHARE respondents aged 65+ with at least one non-coresident child who had at least weekly contact (all modes incl. phone/video, not in-person only), before vs during COVID-19. Pooled 26 European countries + Israel. Not an age 60-to-74 trajectory."
+  },
+  "share_contact_change_covid": {
+   "name": "share_contact_change_covid",
+   "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+   "quote": "51.6% of the respondents increased their intergenerational contact",
+   "values": {
+    "increased_contact_pct": 51.6
+   },
+   "meaning": "Percent of SHARE respondents aged 65+ with non-coresident children whose contact frequency (all modes, days per year) increased between pre-COVID waves and the COVID period. Same paper also reports 11.7% decreased and 36.8% unchanged. Pooled 26 countries + Israel."
+  }
+ },
+ "explanation": "You would very likely have had more days with your parents in Kraków, but whether the gap reaches 500 is close to a coin toss. The reason is that you already see them about 23 days a year, because each visit home gives you several days in a row. Sunday lunch once a week, and nothing more, would probably leave you short of 500 extra days. To get there, you would have needed regular extra days on top: holidays, birthdays and errands, visits that became more frequent as they got older, or children who brought you together more often. The first program continues your weekly habit and adds those extras. The second lets the habit change over the years, guided by a Polish survey of how often people meet parents when family lives close by. Both land near the middle, with the second a little lower. Any meeting counts as one day here, so a Sunday lunch counts the same as a full day of a visit home. If you counted hours instead, the comparison could look different.",
+ "not_known": [
+  "How many days beyond the weekly lunch you saw your parents before you moved; this matters a lot, and you were not sure",
+  "Whether you would have visited more or less often as the years passed; no long-term study of this was found",
+  "Whether you would have had children in Kraków, and how much that would have added",
+  "Whether either parent has needed regular help since 2015",
+  "How many days you really saw them in 2020 and 2021, and which month of 2015 you moved",
+  "Whether you would have stayed in Kraków all these years; both programs assume you did"
+ ],
+ "review": null,
+ "dialogue": [
+  {
+   "question": "Where have your parents lived since 2015?",
+   "answer": "My parents live in Kraków, in the same flat."
+  },
+  {
+   "question": "In the last year or so before you moved, how often did you see them in person?",
+   "answer": "Before moving, I saw them about once a week, usually for Sunday lunch."
+  },
+  {
+   "question": "Since moving, about how many days a year do you spend with them, counting your visits and theirs?",
+   "answer": "About 23 days a year: three visits home of about 6 days each plus their 5-day visit to London, which falls in the 20-35 option."
+  },
+  {
+   "question": "Does a short visit, such as a Sunday lunch, count as a day with them? And have both been alive throughout (if not, roughly until when)?",
+   "answer": "Any meeting counts as a day, and both parents are alive, now 71 and 74."
+  },
+  {
+   "question": "In the year before you moved, about how many extra days did you see your parents beyond the weekly lunch (Christmas, Easter, birthdays, trips, errands)?",
+   "answer": "I don't know, because the card gives no figure for extra visits beyond the weekly Sunday lunch."
+  },
+  {
+   "question": "Is there anything since 2015 that would probably have made you see them much more often had you lived nearby, such as having children or a parent needing regular help? If so, from which year?",
+   "answer": "I don't know, because the card says I have no children (though I might have had them in Kraków, I'm not sure) and doesn't mention a parent needing regular help."
+  }
+ ],
+ "tasks": [
+  {
+   "question": "Among adults in Poland (or, failing that, Central/Eastern Europe) aged about 25-50 who do not live with their parents but live in the same city or within a short distance, how often do they meet a parent in person: shares daily, several times a week, weekly, less often? Prefer 2010-2024 surveys (CBOS, GGS, SHARE, ISSP, EU-SILC).",
+   "why": "To set a range for in-person contact days per year for an adult child living in the same city as parents."
+  },
+  {
+   "question": "How does the frequency of in-person contact between adult children and their parents living nearby change over about 10 years, as parents go from about 60 to 74 and as adult children have their own children? Longitudinal evidence from Europe (SHARE, GGS, pairfam, or similar), with size of change.",
+   "why": "To judge whether weekly visits would have become more or less frequent over a decade."
+  }
+ ],
+ "trace": [
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "ask_person",
+   "args": {
+    "questions": [
+     {
+      "question": "Where have your parents lived since 2015?",
+      "options": [
+       "In Kraków",
+       "Within about an hour of Kraków",
+       "Elsewhere in Poland",
+       "Abroad"
+      ],
+      "why": "Staying in Kraków only brings you closer if they were nearby."
+     },
+     {
+      "question": "In the last year or so before you moved, how often did you see them in person?",
+      "options": [
+       "Lived with them",
+       "Several times a week",
+       "About once a week",
+       "Once or twice a month",
+       "Less often"
+      ],
+      "why": "This is the best guide to how often you would have seen them had you stayed."
+     },
+     {
+      "question": "Since moving, about how many days a year do you spend with them, counting your visits and theirs?",
+      "options": [
+       "Under 10",
+       "10-20",
+       "20-35",
+       "35-60",
+       "More than 60"
+      ],
+      "why": "These days are subtracted from what staying would have given you."
+     },
+     {
+      "question": "Does a short visit, such as a Sunday lunch, count as a day with them? And have both been alive throughout (if not, roughly until when)?",
+      "options": [
+       "Any meeting counts; both alive",
+       "Only most of a day counts; both alive",
+       "Any meeting counts; one or both have died",
+       "Only most of a day counts; one or both have died"
+      ],
+      "why": "How you count a day may decide the answer, and the time available depends on their lives."
+     }
+    ]
+   },
+   "failed": false,
+   "result": [
+    {
+     "question": "Where have your parents lived since 2015?",
+     "answer": "My parents live in Kraków, in the same flat."
+    },
+    {
+     "question": "In the last year or so before you moved, how often did you see them in person?",
+     "answer": "Before moving, I saw them about once a week, usually for Sunday lunch."
+    },
+    {
+     "question": "Since moving, about how many days a year do you spend with them, counting your visits and theirs?",
+     "answer": "About 23 days a year: three visits home of about 6 days each plus their 5-day visit to London, which falls in the 20-35 option."
+    },
+    {
+     "question": "Does a short visit, such as a Sunday lunch, count as a day with them? And have both been alive throughout (if not, roughly until when)?",
+     "answer": "Any meeting counts as a day, and both parents are alive, now 71 and 74."
+    }
+   ],
+   "seconds": 7.2
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "run_program",
+   "args": {
+    "name": "sketch",
+    "idea": "Days per year with parents if near, minus days per year when abroad, summed over mid-2015 to end 2026. A day is any calendar day with an in-person meeting. First sketch from judgement; leaves out parents' health.",
+    "decisions": [
+     {
+      "name": "stay",
+      "actual": 0,
+      "alternative": 1
+     }
+    ],
+    "inputs": [
+     {
+      "name": "near_days",
+      "kind": "lognormal",
+      "params": [
+       55,
+       0.7
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "days per year seen if living in Kraków, about weekly, very wide"
+     },
+     {
+      "name": "away_days",
+      "kind": "lognormal",
+      "params": [
+       18,
+       0.5
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "days per year seen from London"
+     },
+     {
+      "name": "luck_year",
+      "kind": "lognormal",
+      "params": [
+       1,
+       0.2
+      ],
+      "per_step": true,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "year to year variation, multiplier"
+     }
+    ],
+    "series": [],
+    "before": [],
+    "steps": 11,
+    "states": [
+     {
+      "name": "days",
+      "initial": "0",
+      "update": "days + min(365, (near_days if stay else away_days)*luck_year)"
+     }
+    ],
+    "after": [
+     {
+      "name": "total",
+      "expr": "days"
+     }
+    ],
+    "facts": [],
+    "claim": "total - actual_total >= 500",
+    "outcome": "total",
+    "plot": "days",
+    "unit": "days",
+    "x_start": 2015.5
+   },
+   "failed": false,
+   "result": {
+    "p_claim": 0.423,
+    "p_claim_before_using_facts": 0.423,
+    "outcome": {
+     "actual": [
+      104.7,
+      201.1,
+      383.3
+     ],
+     "alternative": [
+      249.6,
+      623.8,
+      1535.0
+     ],
+     "difference": [
+      8.847,
+      410.0,
+      1323.0
+     ]
+    },
+    "effective_worlds": 20000,
+    "log_evidence": null,
+    "fact_checks": [],
+    "influence": [
+     {
+      "input": "near_days",
+      "p_if_low": 0.0,
+      "p_if_high": 0.975,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "away_days",
+      "p_if_low": 0.498,
+      "p_if_high": 0.337,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "luck_year",
+      "p_if_low": 0.394,
+      "p_if_high": 0.45,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     }
+    ],
+    "all_values_p10_p50_p90": {
+     "days": {
+      "actual": [
+       104.7,
+       201.1,
+       383.3
+      ],
+      "alternative": [
+       249.6,
+       623.8,
+       1535.0
+      ]
+     },
+     "total": {
+      "actual": [
+       104.7,
+       201.1,
+       383.3
+      ],
+      "alternative": [
+       249.6,
+       623.8,
+       1535.0
+      ]
+     }
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "ask_person",
+   "args": {
+    "questions": [
+     {
+      "question": "Which month of 2015 did you move, roughly?",
+      "options": [
+       "January-March",
+       "April-June",
+       "July-September",
+       "October-December"
+      ],
+      "why": "It sets how many years are being compared."
+     },
+     {
+      "question": "In the year before moving, how many extra days did you see them beyond the weekly lunch (Christmas, Easter, birthdays, trips, errands)?",
+      "options": [
+       "Almost none",
+       "About 5-10",
+       "About 10-20",
+       "More than 20"
+      ],
+      "why": "Weekly lunches alone fall short of 500 extra days, so the extras matter."
+     },
+     {
+      "question": "Do you have children, and if so, when were they born? Would you likely have had them in Kraków too?",
+      "options": [
+       "No children",
+       "Yes, and likely in Kraków too",
+       "Yes, but probably not had I stayed"
+      ],
+      "why": "Grandparents nearby often help with childcare, which can add many days."
+     },
+     {
+      "question": "Have your parents needed regular help or had serious illness since 2015? And how many days did you see them in 2020 and in 2021?",
+      "options": [
+       "No regular help; far fewer days in 2020-21",
+       "No regular help; about the usual days in 2020-21",
+       "Yes, regular help; far fewer days in 2020-21",
+       "Yes, regular help; about the usual days in 2020-21"
+      ],
+      "why": "Living nearby you might have visited more to help, and the pandemic affected both lives."
+     }
+    ]
+   },
+   "failed": true,
+   "result": "error: at most 6 questions in all; 4 already asked",
+   "seconds": 0.0
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "SHARE longitudinal contact frequency adult children parents living nearby change over time grandchildren Europe"
+  },
+  {
+   "step": "search",
+   "who": "researcher 1",
+   "query": "Poland Generations and Gender Survey frequency of contact with parent living apart same city in person"
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "intergenerational contact over time parents aged 60 to 74 face-to-face contact with children longitudinal Europe SHARE panel study"
+  },
+  {
+   "step": "search",
+   "who": "researcher 1",
+   "query": "SHARE Poland intergenerational contact frequency adult children living within 25 km meet parent at least weekly"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://ggpsurvey.ined.fr/documents/Country_Reports/Life_of_Poles_eng_fin.pdf",
+    "find": [
+     "contact",
+     "meet",
+     "parents",
+     "living apart",
+     "once a week",
+     "distance"
+    ]
+   },
+   "failed": true,
+   "result": "error: [Errno 8] nodename nor servname provided, or not known",
+   "seconds": 0.1
+  },
+  {
+   "step": "search",
+   "who": "researcher 1",
+   "query": "CBOS kontakty z rodzicami częstotliwość spotkań dorośli dzieci mieszkający osobno w tej samej miejscowości"
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "longitudinal panel Europe frequency of contact with adult children changes when grandchildren born fixed effects SHARE GGS"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5502680",
+    "find": [
+     "weekly face-to-face",
+     "at least weekly",
+     "65 years",
+     "per cent",
+     "%"
+    ]
+   },
+   "failed": false,
+   "result": "[7235 characters of the page, left out of this public copy]",
+   "seconds": 0.6
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "find": [
+     "rodzicami",
+     "dorosłymi dziećmi",
+     "co najmniej raz w tygodniu",
+     "mieszkających osobno"
+    ]
+   },
+   "failed": false,
+   "result": "[7235 characters of the page, left out of this public copy]",
+   "seconds": 1.1
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "trajectories of contact between older parents and adult children over time longitudinal SHARE Europe weekly contact change with age and grandchildren"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "record_evidence",
+   "args": {
+    "name": "cbos_2019_weekly_close_family",
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "quote": "Deklaracje częstych i regularnych spotkań (minimum raz w tygodniu) z poszczególnymi członkami rodziny w zależności od terytorialnego rozproszenia rodziny",
+    "values": {
+     "placeholder": 0
+    },
+    "meaning": "placeholder"
+   },
+   "failed": true,
+   "result": "error: not in the quote: {'placeholder': 0.0}",
+   "seconds": 0.0
+  },
+  {
+   "step": "search",
+   "who": "researcher 1",
+   "query": "Poland survey how often adults meet parents living nearby daily several times a week weekly share percent 2020 2022 2024"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://academic.oup.com/psychsocgerontology/article/81/9/gbag117/8721300",
+    "find": [
+     "weekly",
+     "age",
+     "grandchild",
+     "wave"
+    ]
+   },
+   "failed": true,
+   "result": "error: Client error '403 Forbidden' for url 'https://academic.oup.com/psychsocgerontology/article/81/9/gbag117/8721300'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+   "seconds": 0.1
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://doaj.org/article/504d2a8693174a7386622204e657e712",
+    "find": [
+     "weekly",
+     "longitudinal",
+     "%",
+     "wave"
+    ]
+   },
+   "failed": true,
+   "result": "error: Client error '403 Forbidden' for url 'https://doaj.org/article/504d2a8693174a7386622204e657e712'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+   "seconds": 0.1
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "Vergauwen intergenerational contact non-coresident children COVID-19 SHARE 26 countries Israel longitudinal weekly contact"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "record_evidence",
+   "args": {
+    "name": "cbos_2019_weekly_by_family_spread",
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "quote": "dorosłymi dziećmi mieszkającymi osobno 69 42 29",
+    "values": {
+     "adult_children_apart_weekly_family_close_pct": 69,
+     "adult_children_apart_weekly_family_dispersed_nationally_pct": 42,
+     "adult_children_apart_weekly_family_dispersed_abroad_pct": 29
+    },
+    "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ (all ages) who have that relative and keep at least sporadic contact: % who meet them at least once a week ('co najmniej raz w tygodniu'), split by respondent's description of family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Row = adult children living separately (dorosłe dzieci mieszkające osobno). Not restricted to age 25-50 or to same-city residence."
+   },
+   "failed": false,
+   "result": "stored as cbos_2019_weekly_by_family_spread",
+   "seconds": 0.0
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "record_evidence",
+   "args": {
+    "name": "cbos_2019_weekly_national_adult_children",
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "quote": "niemal tyle samo – z dorosłymi dziećmi mieszkającymi osobno (59%)",
+    "values": {
+     "adult_children_apart_weekly_all_pct": 59,
+     "parents_weekly_all_pct": 73
+    },
+    "meaning": "CBOS 2019 (K 061/19), Poland, adults with the relative: % meeting adult children living separately at least once a week (59%). Parents figure (73%) is in the same paragraph but its text is not included in this quote; the 73 is the 'co najmniej raz w tygodniu' share for parents. Not restricted to ages 25-50 or same city."
+   },
+   "failed": true,
+   "result": "error: not in the quote: {'parents_weekly_all_pct': 73.0}",
+   "seconds": 0.0
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "record_evidence",
+   "args": {
+    "name": "cbos_2019_weekly_national_adult_children",
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "quote": "niemal tyle samo – z dorosłymi dziećmi mieszkającymi osobno (59%)",
+    "values": {
+     "adult_children_apart_weekly_all_pct": 59
+    },
+    "meaning": "CBOS 2019 (K 061/19), Poland, adults who have that relative and keep at least sporadic contact: % who meet adult children living separately at least once a week (all respondents, no residence or age filter). Not restricted to ages 25-50 or to same-city residence. Daily and 'several times a week' shares are not reported."
+   },
+   "failed": false,
+   "result": "stored as cbos_2019_weekly_national_adult_children",
+   "seconds": 0.0
+  },
+  {
+   "step": "search",
+   "who": "researcher 2",
+   "query": "Generations and Gender Survey longitudinal parent-child contact frequency change over time panel Europe fixed effects"
+  },
+  {
+   "step": "tool",
+   "who": "researcher 1",
+   "tool": "record_evidence",
+   "args": {
+    "name": "cbos_2019_weekly_parents_by_family_spread",
+    "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+    "quote": "rodzicami 77 54 65",
+    "values": {
+     "parents_weekly_family_close_pct": 77,
+     "parents_weekly_family_dispersed_nationally_pct": 54,
+     "parents_weekly_family_dispersed_abroad_pct": 65
+    },
+    "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ who have parents and keep at least sporadic contact: % who meet parents at least once a week, split by family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Not restricted to ages 25-50 or to same-city residence; parents are not necessarily living apart."
+   },
+   "failed": false,
+   "result": "stored as cbos_2019_weekly_parents_by_family_spread",
+   "seconds": 0.0
+  },
+  {
+   "step": "says",
+   "who": "researcher 1",
+   "text": "**Found:** One usable source, CBOS report K 061/19 (2019, Poland), at [cbos.pl](https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF). It gives the share who meet relatives at least once a week, split by how spread out the family is. For parents, where most family lives relatively close (same town, gmina, or nearby towns): 77% weekly. Where family is dispersed across Poland: 54%. For adult children living separately, the close-family figure is 69%, and the national figure is 59%.\n\n**Fit:** Partial. The sample covers all adults, not ages 25–50. It is not restricted to same-city residence, and it does not split daily from several-times-a-week. \"Close family\" is a proxy for same city.\n\n**Missing:** Daily and several-times-a-week shares, age-restricted results, and any same-city breakdown. I found no GGS, SHARE, or EU-SILC Poland contact-frequency figures in 2010–2024.\n\nSources:\n- [CBOS K 061/19 (2019)](https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF)"
+  },
+  {
+   "step": "cost",
+   "who": "researcher 1",
+   "model": "claude-haiku-5-5",
+   "usd": 0.07247197000000002,
+   "turns": 12
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "fetch_page",
+   "args": {
+    "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+    "find": [
+     "age group",
+     "weekly",
+     "wave 6",
+     "75"
+    ]
+   },
+   "failed": false,
+   "result": "[7235 characters of the page, left out of this public copy]",
+   "seconds": 2.5
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "record_evidence",
+   "args": {
+    "name": "share_weekly_contact_covid",
+    "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+    "quote": "at least weekly contact with their non-coresident children before (88.6%) and during COVID-19 (94.3%)",
+    "values": {
+     "pre_covid_at_least_weekly_pct": 88.6,
+     "during_covid_at_least_weekly_pct": 94.3
+    },
+    "meaning": "Percent of SHARE respondents aged 65+ with at least one non-coresident child who had at least weekly contact (all modes incl. phone/video, not in-person only), before vs during COVID-19. Pooled 26 European countries + Israel. Not an age 60-to-74 trajectory."
+   },
+   "failed": false,
+   "result": "stored as share_weekly_contact_covid",
+   "seconds": 0.0
+  },
+  {
+   "step": "tool",
+   "who": "researcher 2",
+   "tool": "record_evidence",
+   "args": {
+    "name": "share_contact_change_covid",
+    "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+    "quote": "51.6% of the respondents increased their intergenerational contact",
+    "values": {
+     "increased_contact_pct": 51.6
+    },
+    "meaning": "Percent of SHARE respondents aged 65+ with non-coresident children whose contact frequency (all modes, days per year) increased between pre-COVID waves and the COVID period. Same paper also reports 11.7% decreased and 36.8% unchanged. Pooled 26 countries + Israel."
+   },
+   "failed": false,
+   "result": "stored as share_contact_change_covid",
+   "seconds": 0.0
+  },
+  {
+   "step": "says",
+   "who": "researcher 2",
+   "text": "**Not found:** I found no longitudinal European study that tracks in-person contact frequency between parents aged 60 to 74 and their nearby adult children, or how it changes when grandchildren arrive.\n\n**What I did find:**\n- **SHARE, 65+, COVID period (Vergauwen et al., 2022):** at least weekly contact with non-coresident children was 88.6% before and 94.3% during COVID-19. The contact measure includes phone and video, not only in-person. About 52% of respondents increased contact, 37% were unchanged and 12% decreased. This is a short pandemic-era change, not a 10-year age trajectory, and the age-74 vs 60 breakdown is not reported.\n- **Cross-sectional FELICE comparison:** weekly face-to-face contact is over 90% in Italy and the Netherlands and about half in Great Britain. Not longitudinal.\n- **Grandchildren:** SHARE fixed-effects work on becoming a grandparent (Discussion Paper 2201) measures well-being, not contact.\n\nSo the evidence suggests weekly contact is high and fairly stable for 65+, but it does not answer the 60-to-74 or grandchild question.\n\nSources:\n- [Vergauwen et al., SSOAR PDF](https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf)\n- [FELICE four-country analysis (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502680)\n- [Discussion Paper 2201](https://download.uni-mainz.de/RePEc/pdf/Discussion_Paper_2201.pdf)"
+  },
+  {
+   "step": "cost",
+   "who": "researcher 2",
+   "model": "claude-haiku-5-5",
+   "usd": 0.09817405000000001,
+   "turns": 15
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "research",
+   "args": {
+    "tasks": [
+     {
+      "question": "Among adults in Poland (or, failing that, Central/Eastern Europe) aged about 25-50 who do not live with their parents but live in the same city or within a short distance, how often do they meet a parent in person: shares daily, several times a week, weekly, less often? Prefer 2010-2024 surveys (CBOS, GGS, SHARE, ISSP, EU-SILC).",
+      "why": "To set a range for in-person contact days per year for an adult child living in the same city as parents."
+     },
+     {
+      "question": "How does the frequency of in-person contact between adult children and their parents living nearby change over about 10 years, as parents go from about 60 to 74 and as adult children have their own children? Longitudinal evidence from Europe (SHARE, GGS, pairfam, or similar), with size of change.",
+      "why": "To judge whether weekly visits would have become more or less frequent over a decade."
+     }
+    ]
+   },
+   "failed": false,
+   "result": [
+    {
+     "question": "Among adults in Poland (or, failing that, Central/Eastern Europe) aged about 25-50 who do not live with their parents but live in the same city or within a short distance, how often do they meet a parent in person: shares daily, several times a week, weekly, less often? Prefer 2010-2024 surveys (CBOS, GGS, SHARE, ISSP, EU-SILC).",
+     "researcher_says": "**Found:** One usable source, CBOS report K 061/19 (2019, Poland), at [cbos.pl](https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF). It gives the share who meet relatives at least once a week, split by how spread out the family is. For parents, where most family lives relatively close (same town, gmina, or nearby towns): 77% weekly. Where family is dispersed across Poland: 54%. For adult children living separately, the close-family figure is 69%, and the national figure is 59%.\n\n**Fit:** Partial. The sample covers all adults, not ages 25–50. It is not restricted to same-city residence, and it does not split daily from several-times-a-week. \"Close family\" is a proxy for same city.\n\n**Missing:** Daily and several-times-a-week shares, age-restricted results, and any same-city breakdown. I found no GGS, SHARE, or EU-SILC Poland contact-frequency figures in 2010–2024.\n\nSources:\n- [CBOS K 061/19 (2019)](https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF)",
+     "evidence": {
+      "cbos_2019_weekly_by_family_spread": {
+       "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+       "quote": "dorosłymi dziećmi mieszkającymi osobno 69 42 29",
+       "values": {
+        "adult_children_apart_weekly_family_close_pct": 69.0,
+        "adult_children_apart_weekly_family_dispersed_nationally_pct": 42.0,
+        "adult_children_apart_weekly_family_dispersed_abroad_pct": 29.0
+       },
+       "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ (all ages) who have that relative and keep at least sporadic contact: % who meet them at least once a week ('co najmniej raz w tygodniu'), split by respondent's description of family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Row = adult children living separately (dorosłe dzieci mieszkające osobno). Not restricted to age 25-50 or to same-city residence."
+      },
+      "cbos_2019_weekly_national_adult_children": {
+       "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+       "quote": "niemal tyle samo – z dorosłymi dziećmi mieszkającymi osobno (59%)",
+       "values": {
+        "adult_children_apart_weekly_all_pct": 59.0
+       },
+       "meaning": "CBOS 2019 (K 061/19), Poland, adults who have that relative and keep at least sporadic contact: % who meet adult children living separately at least once a week (all respondents, no residence or age filter). Not restricted to ages 25-50 or to same-city residence. Daily and 'several times a week' shares are not reported."
+      },
+      "cbos_2019_weekly_parents_by_family_spread": {
+       "url": "https://cbos.pl/SPISKOM.POL/2019/K_061_19.PDF",
+       "quote": "rodzicami 77 54 65",
+       "values": {
+        "parents_weekly_family_close_pct": 77.0,
+        "parents_weekly_family_dispersed_nationally_pct": 54.0,
+        "parents_weekly_family_dispersed_abroad_pct": 65.0
+       },
+       "meaning": "CBOS 2019 (K 061/19), Poland, adults 18+ who have parents and keep at least sporadic contact: % who meet parents at least once a week, split by family spread: col 1 = most family members live relatively close (same town/gmina or nearby towns); col 2 = family dispersed across Poland; col 3 = dispersed abroad. Not restricted to ages 25-50 or to same-city residence; parents are not necessarily living apart."
+      }
+     }
+    },
+    {
+     "question": "How does the frequency of in-person contact between adult children and their parents living nearby change over about 10 years, as parents go from about 60 to 74 and as adult children have their own children? Longitudinal evidence from Europe (SHARE, GGS, pairfam, or similar), with size of change.",
+     "researcher_says": "**Not found:** I found no longitudinal European study that tracks in-person contact frequency between parents aged 60 to 74 and their nearby adult children, or how it changes when grandchildren arrive.\n\n**What I did find:**\n- **SHARE, 65+, COVID period (Vergauwen et al., 2022):** at least weekly contact with non-coresident children was 88.6% before and 94.3% during COVID-19. The contact measure includes phone and video, not only in-person. About 52% of respondents increased contact, 37% were unchanged and 12% decreased. This is a short pandemic-era change, not a 10-year age trajectory, and the age-74 vs 60 breakdown is not reported.\n- **Cross-sectional FELICE comparison:** weekly face-to-face contact is over 90% in Italy and the Netherlands and about half in Great Britain. Not longitudinal.\n- **Grandchildren:** SHARE fixed-effects work on becoming a grandparent (Discussion Paper 2201) measures well-being, not contact.\n\nSo the evidence suggests weekly contact is high and fairly stable for 65+, but it does not answer the 60-to-74 or grandchild question.\n\nSources:\n- [Vergauwen et al., SSOAR PDF](https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf)\n- [FELICE four-country analysis (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502680)\n- [Discussion Paper 2201](https://download.uni-mainz.de/RePEc/pdf/Discussion_Paper_2201.pdf)",
+     "evidence": {
+      "share_weekly_contact_covid": {
+       "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+       "quote": "at least weekly contact with their non-coresident children before (88.6%) and during COVID-19 (94.3%)",
+       "values": {
+        "pre_covid_at_least_weekly_pct": 88.6,
+        "during_covid_at_least_weekly_pct": 94.3
+       },
+       "meaning": "Percent of SHARE respondents aged 65+ with at least one non-coresident child who had at least weekly contact (all modes incl. phone/video, not in-person only), before vs during COVID-19. Pooled 26 European countries + Israel. Not an age 60-to-74 trajectory."
+      },
+      "share_contact_change_covid": {
+       "url": "https://ssoar.info/ssoar/bitstream/document/87637/1/87637_1.pdf",
+       "quote": "51.6% of the respondents increased their intergenerational contact",
+       "values": {
+        "increased_contact_pct": 51.6
+       },
+       "meaning": "Percent of SHARE respondents aged 65+ with non-coresident children whose contact frequency (all modes, days per year) increased between pre-COVID waves and the COVID period. Same paper also reports 11.7% decreased and 36.8% unchanged. Pooled 26 countries + Israel."
+      }
+     }
+    }
+   ],
+   "seconds": 64.4
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "ask_person",
+   "args": {
+    "questions": [
+     {
+      "question": "In the year before you moved, about how many extra days did you see your parents beyond the weekly lunch (Christmas, Easter, birthdays, trips, errands)?",
+      "options": [
+       "Almost none",
+       "About 5-10",
+       "About 10-20",
+       "More than 20"
+      ],
+      "why": "Weekly lunches alone fall short of 500 extra days, so the extras matter."
+     },
+     {
+      "question": "Is there anything since 2015 that would probably have made you see them much more often had you lived nearby, such as having children or a parent needing regular help? If so, from which year?",
+      "options": [
+       "No, nothing like that",
+       "Yes, children",
+       "Yes, a parent needing help",
+       "Yes, both"
+      ],
+      "why": "That is the main way weekly visits could have become frequent enough."
+     }
+    ]
+   },
+   "failed": false,
+   "result": [
+    {
+     "question": "In the year before you moved, about how many extra days did you see your parents beyond the weekly lunch (Christmas, Easter, birthdays, trips, errands)?",
+     "answer": "I don't know, because the card gives no figure for extra visits beyond the weekly Sunday lunch."
+    },
+    {
+     "question": "Is there anything since 2015 that would probably have made you see them much more often had you lived nearby, such as having children or a parent needing regular help? If so, from which year?",
+     "answer": "I don't know, because the card says I have no children (though I might have had them in Kraków, I'm not sure) and doesn't mention a parent needing regular help."
+    }
+   ],
+   "seconds": 5.9
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "run_program",
+   "args": {
+    "name": "weekly_habit",
+    "idea": "Had you stayed, the weekly lunch habit plus holidays and extras continues, drifting slowly, with possible added days if you had children there or a parent needed help. Subtract about 23 days a year from London. A day is any calendar day with an in-person meeting; both lives lose days in 2020-21. Leaves out moving elsewhere later.",
+    "decisions": [
+     {
+      "name": "stay",
+      "actual": 0,
+      "alternative": 1
+     }
+    ],
+    "inputs": [
+     {
+      "name": "first_part",
+      "kind": "uniform",
+      "params": [
+       0.02,
+       0.98
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "fraction of 2015 left after the move; month unknown"
+     },
+     {
+      "name": "weekly_days",
+      "kind": "lognormal",
+      "params": [
+       48,
+       0.15
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "stated",
+      "why": "days per year from about once a week, less some missed weeks"
+     },
+     {
+      "name": "extra_days",
+      "kind": "lognormal",
+      "params": [
+       10,
+       0.7
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "days per year for holidays, birthdays, errands beyond the weekly lunch; person did not know"
+     },
+     {
+      "name": "drift",
+      "kind": "normal",
+      "params": [
+       0,
+       0.025
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "yearly change in log contact rate; no longitudinal evidence found, so either direction"
+     },
+     {
+      "name": "child",
+      "kind": "bernoulli",
+      "params": [
+       0.35
+      ],
+      "per_step": false,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "whether children would have come in Kraków; none in real life, person unsure"
+     },
+     {
+      "name": "child_start",
+      "kind": "uniform",
+      "params": [
+       1,
+       12
+      ],
+      "per_step": false,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "years after 2015 when a child would have arrived"
+     },
+     {
+      "name": "child_days",
+      "kind": "lognormal",
+      "params": [
+       30,
+       0.8
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "added days per year with grandparents if a child"
+     },
+     {
+      "name": "help",
+      "kind": "bernoulli",
+      "params": [
+       0.2
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "whether a parent, now 71 and 74, had needs that would have drawn more visits"
+     },
+     {
+      "name": "help_start",
+      "kind": "uniform",
+      "params": [
+       3,
+       12
+      ],
+      "per_step": false,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "years after 2015 when need began"
+     },
+     {
+      "name": "help_days",
+      "kind": "lognormal",
+      "params": [
+       30,
+       0.8
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "added days per year if help was needed"
+     },
+     {
+      "name": "away_days",
+      "kind": "lognormal",
+      "params": [
+       23,
+       0.15
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "stated",
+      "why": "three visits of about 6 days plus a 5-day visit; recall error"
+     },
+     {
+      "name": "covid_near",
+      "kind": "uniform",
+      "params": [
+       0.5,
+       1
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "share of usual days kept in 2020-21 living in the same city"
+     },
+     {
+      "name": "covid_away",
+      "kind": "uniform",
+      "params": [
+       0.2,
+       1
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "share of usual days kept in 2020-21 from London"
+     },
+     {
+      "name": "luck_year",
+      "kind": "lognormal",
+      "params": [
+       1,
+       0.15
+      ],
+      "per_step": true,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "year to year variation, multiplier"
+     }
+    ],
+    "series": [
+     {
+      "name": "covid",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "basis": "judgement",
+      "why": "marks 2020 and 2021"
+     }
+    ],
+    "before": [],
+    "steps": 12,
+    "states": [
+     {
+      "name": "near_rate",
+      "initial": "weekly_days + extra_days",
+      "update": "min(300, (weekly_days + extra_days)*exp(drift*t) + (child_days if child > 0.5 and t >= child_start else 0) + (help_days if help > 0.5 and t >= help_start else 0))*(covid_near if covid > 0.5 else 1)"
+     },
+     {
+      "name": "away_rate",
+      "initial": "away_days",
+      "update": "away_days*(covid_away if covid > 0.5 else 1)"
+     },
+     {
+      "name": "days",
+      "initial": "0",
+      "update": "days + min(365, (near_rate if stay > 0.5 else away_rate)*luck_year)*(first_part if t < 0.5 else 1)"
+     }
+    ],
+    "after": [
+     {
+      "name": "total",
+      "expr": "days"
+     }
+    ],
+    "facts": [],
+    "claim": "total - actual_total >= 500",
+    "outcome": "total",
+    "plot": "days",
+    "unit": "days",
+    "x_start": 2015
+   },
+   "failed": false,
+   "result": {
+    "p_claim": 0.473,
+    "p_claim_before_using_facts": 0.473,
+    "outcome": {
+     "actual": [
+      200.7,
+      248.3,
+      305.7
+     ],
+     "alternative": [
+      524.4,
+      736.0,
+      1117.0
+     ],
+     "difference": [
+      271.0,
+      484.7,
+      867.5
+     ]
+    },
+    "effective_worlds": 20000,
+    "log_evidence": null,
+    "fact_checks": [],
+    "influence": [
+     {
+      "input": "drift",
+      "p_if_low": 0.276,
+      "p_if_high": 0.697,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "extra_days",
+      "p_if_low": 0.313,
+      "p_if_high": 0.692,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "weekly_days",
+      "p_if_low": 0.309,
+      "p_if_high": 0.66,
+      "uncertainty": "ignorance",
+      "basis": "stated"
+     },
+     {
+      "input": "child",
+      "p_if_low": 0.362,
+      "p_if_high": 0.674,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     },
+     {
+      "input": "help",
+      "p_if_low": 0.423,
+      "p_if_high": 0.671,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "away_days",
+      "p_if_low": 0.547,
+      "p_if_high": 0.403,
+      "uncertainty": "ignorance",
+      "basis": "stated"
+     },
+     {
+      "input": "child_days",
+      "p_if_low": 0.408,
+      "p_if_high": 0.534,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "child_start",
+      "p_if_low": 0.527,
+      "p_if_high": 0.407,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     },
+     {
+      "input": "luck_year",
+      "p_if_low": 0.43,
+      "p_if_high": 0.518,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     },
+     {
+      "input": "covid_near",
+      "p_if_low": 0.432,
+      "p_if_high": 0.513,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "help_start",
+      "p_if_low": 0.503,
+      "p_if_high": 0.435,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     },
+     {
+      "input": "covid_away",
+      "p_if_low": 0.495,
+      "p_if_high": 0.445,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "help_days",
+      "p_if_low": 0.447,
+      "p_if_high": 0.496,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "first_part",
+      "p_if_low": 0.446,
+      "p_if_high": 0.488,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     }
+    ],
+    "all_values_p10_p50_p90": {
+     "near_rate": {
+      "actual": [
+       43.9,
+       73.75,
+       136.4
+      ],
+      "alternative": [
+       43.9,
+       73.75,
+       136.4
+      ]
+     },
+     "away_rate": {
+      "actual": [
+       18.92,
+       22.99,
+       27.81
+      ],
+      "alternative": [
+       18.92,
+       22.99,
+       27.81
+      ]
+     },
+     "days": {
+      "actual": [
+       200.7,
+       248.3,
+       305.7
+      ],
+      "alternative": [
+       524.4,
+       736.0,
+       1117.0
+      ]
+     },
+     "total": {
+      "actual": [
+       200.7,
+       248.3,
+       305.7
+      ],
+      "alternative": [
+       524.4,
+       736.0,
+       1117.0
+      ]
+     }
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "run_program",
+   "args": {
+    "name": "changing_habit",
+    "idea": "Rival: the visiting habit is not fixed. It starts near weekly but wanders from year to year and is slowly pulled toward a long-run level typical of Polish families living close by, which varies widely. Children and help are covered by that wandering, not modelled separately. A day is any calendar day with a meeting.",
+    "decisions": [
+     {
+      "name": "stay",
+      "actual": 0,
+      "alternative": 1
+     }
+    ],
+    "inputs": [
+     {
+      "name": "first_part",
+      "kind": "uniform",
+      "params": [
+       0.02,
+       0.98
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "fraction of 2015 left after the move"
+     },
+     {
+      "name": "start_rate",
+      "kind": "lognormal",
+      "params": [
+       56,
+       0.18
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "stated",
+      "why": "days per year from about weekly lunches plus a few extras"
+     },
+     {
+      "name": "long_run",
+      "kind": "lognormal",
+      "params": [
+       70,
+       0.7
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "cbos_2019_weekly_parents_by_family_spread",
+      "why": "days per year; 77% meet parents at least weekly when family is close, which fits a median near 70 with a wide spread; survey covers all adults so spread kept wide"
+     },
+     {
+      "name": "pull",
+      "kind": "uniform",
+      "params": [
+       0,
+       0.25
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "share of the gap to the long-run level closed each year"
+     },
+     {
+      "name": "shock",
+      "kind": "normal",
+      "params": [
+       0,
+       0.15
+      ],
+      "per_step": true,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "lasting yearly change in log visiting rate"
+     },
+     {
+      "name": "away_days",
+      "kind": "lognormal",
+      "params": [
+       23,
+       0.15
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "stated",
+      "why": "days per year from London, with recall error"
+     },
+     {
+      "name": "covid_near",
+      "kind": "uniform",
+      "params": [
+       0.5,
+       1
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "share of days kept in 2020-21 in the same city"
+     },
+     {
+      "name": "covid_away",
+      "kind": "uniform",
+      "params": [
+       0.2,
+       1
+      ],
+      "per_step": false,
+      "uncertainty": "ignorance",
+      "basis": "judgement",
+      "why": "share of days kept in 2020-21 from London"
+     },
+     {
+      "name": "luck_year",
+      "kind": "lognormal",
+      "params": [
+       1,
+       0.1
+      ],
+      "per_step": true,
+      "uncertainty": "luck",
+      "basis": "judgement",
+      "why": "one-off yearly variation, multiplier"
+     }
+    ],
+    "series": [
+     {
+      "name": "covid",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "basis": "judgement",
+      "why": "marks 2020 and 2021"
+     }
+    ],
+    "before": [],
+    "steps": 12,
+    "states": [
+     {
+      "name": "log_rate",
+      "initial": "log(start_rate)",
+      "update": "log_rate + ((pull*(log(long_run) - log_rate) + shock) if t > 0.5 else 0)"
+     },
+     {
+      "name": "days",
+      "initial": "0",
+      "update": "days + min(365, (exp(log_rate)*(covid_near if covid > 0.5 else 1) if stay > 0.5 else away_days*(covid_away if covid > 0.5 else 1))*luck_year)*(first_part if t < 0.5 else 1)"
+     }
+    ],
+    "after": [
+     {
+      "name": "total",
+      "expr": "days"
+     }
+    ],
+    "facts": [],
+    "claim": "total - actual_total >= 500",
+    "outcome": "total",
+    "plot": "days",
+    "unit": "days",
+    "x_start": 2015
+   },
+   "failed": false,
+   "result": {
+    "p_claim": 0.426,
+    "p_claim_before_using_facts": 0.426,
+    "outcome": {
+     "actual": [
+      200.5,
+      247.0,
+      302.8
+     ],
+     "alternative": [
+      417.0,
+      692.9,
+      1204.0
+     ],
+     "difference": [
+      163.9,
+      445.4,
+      954.9
+     ]
+    },
+    "effective_worlds": 20000,
+    "log_evidence": null,
+    "fact_checks": [],
+    "influence": [
+     {
+      "input": "long_run",
+      "p_if_low": 0.086,
+      "p_if_high": 0.793,
+      "uncertainty": "ignorance",
+      "basis": "cbos_2019_weekly_parents_by_family_spread"
+     },
+     {
+      "input": "shock",
+      "p_if_low": 0.234,
+      "p_if_high": 0.63,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     },
+     {
+      "input": "start_rate",
+      "p_if_low": 0.325,
+      "p_if_high": 0.535,
+      "uncertainty": "ignorance",
+      "basis": "stated"
+     },
+     {
+      "input": "pull",
+      "p_if_low": 0.362,
+      "p_if_high": 0.476,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "away_days",
+      "p_if_low": 0.48,
+      "p_if_high": 0.377,
+      "uncertainty": "ignorance",
+      "basis": "stated"
+     },
+     {
+      "input": "covid_near",
+      "p_if_low": 0.397,
+      "p_if_high": 0.457,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "first_part",
+      "p_if_low": 0.404,
+      "p_if_high": 0.448,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "covid_away",
+      "p_if_low": 0.447,
+      "p_if_high": 0.403,
+      "uncertainty": "ignorance",
+      "basis": "judgement"
+     },
+     {
+      "input": "luck_year",
+      "p_if_low": 0.407,
+      "p_if_high": 0.445,
+      "uncertainty": "luck",
+      "basis": "judgement"
+     }
+    ],
+    "all_values_p10_p50_p90": {
+     "log_rate": {
+      "actual": [
+       3.407,
+       4.171,
+       4.954
+      ],
+      "alternative": [
+       3.407,
+       4.171,
+       4.954
+      ]
+     },
+     "days": {
+      "actual": [
+       200.5,
+       247.0,
+       302.8
+      ],
+      "alternative": [
+       417.0,
+       692.9,
+       1204.0
+      ]
+     },
+     "total": {
+      "actual": [
+       200.5,
+       247.0,
+       302.8
+      ],
+      "alternative": [
+       417.0,
+       692.9,
+       1204.0
+      ]
+     }
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "step": "tool",
+   "who": "lead",
+   "tool": "finish",
+   "args": {
+    "models": [
+     "weekly_habit",
+     "changing_habit"
+    ],
+    "explanation": "You would very likely have had more days with your parents in Kraków, but whether the gap reaches 500 is close to a coin toss. The reason is that you already see them about 23 days a year, because each visit home gives you several days in a row. Sunday lunch once a week, and nothing more, would probably leave you short of 500 extra days. To get there, you would have needed regular extra days on top: holidays, birthdays and errands, visits that became more frequent as they got older, or children who brought you together more often. The first program continues your weekly habit and adds those extras. The second lets the habit change over the years, guided by a Polish survey of how often people meet parents when family lives close by. Both land near the middle, with the second a little lower. Any meeting counts as one day here, so a Sunday lunch counts the same as a full day of a visit home. If you counted hours instead, the comparison could look different.",
+    "not_known": [
+     "How many days beyond the weekly lunch you saw your parents before you moved; this matters a lot, and you were not sure",
+     "Whether you would have visited more or less often as the years passed; no long-term study of this was found",
+     "Whether you would have had children in Kraków, and how much that would have added",
+     "Whether either parent has needed regular help since 2015",
+     "How many days you really saw them in 2020 and 2021, and which month of 2015 you moved",
+     "Whether you would have stayed in Kraków all these years; both programs assume you did"
+    ]
+   },
+   "failed": false,
+   "result": "done",
+   "seconds": 0.0
+  },
+  {
+   "step": "says",
+   "who": "lead",
+   "text": "I've finished: I ran two models of your life in Kraków, and **reaching 500 extra days is close to a coin toss**. One gave a 47% chance and the other 43%.\n\nYou would very likely have seen your parents more. The typical gap was about 445 to 485 extra days, but the plausible range is wide, from roughly 160 to 950.\n\n- **Why it isn't a clear yes:** you already spend about 23 days a year with them, because each visit gives you several days in a row. Sunday lunch once a week, with nothing more, would probably leave you short of 500.\n- **What would get you there:** regular days on top of the lunches, such as holidays, birthdays and errands. More frequent visits as they got older, or having children in Kraków, could also do it.\n- **What I couldn't pin down:** how many extra days you saw them before you moved, and whether your visits would have become more or less frequent over the years. I found no long-term study on that, so those parts rest on my judgement.\n\nI counted any meeting as one day, as you said, so a Sunday lunch counts the same as a full day of a visit home. Counting hours could change the comparison."
+  },
+  {
+   "step": "cost",
+   "who": "lead",
+   "model": "claude-opus-5-6",
+   "usd": 0.9443535999999999,
+   "turns": 9
+  }
+ ]
+}

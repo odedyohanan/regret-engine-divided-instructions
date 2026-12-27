@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Possible lives</title>
+<style>
+:root { color-scheme: light dark;
+  --page:#f9f9f9; --card:#fff; --ink:#191919; --soft:#666; --grid:#e7e7e7; --axis:#c2c2c2; --actual:#257de0; --other:#f47230 }
+@media (prefers-color-scheme: dark) { :root {
+  --page:#0b0b0b; --card:#191919; --ink:#efefef; --soft:#9c9c9c; --grid:#303030; --axis:#474747; --actual:#338ced; --other:#e76624 } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 system-ui,sans-serif }
+main { max-width:1040px; margin:0 auto; padding:32px 20px 64px }
+h1 { font-size:22px; line-height:1.35; margin:0 0 20px; font-weight:600; max-width:46em; text-wrap:balance }
+h2 { font-size:16px; margin:0 0 4px }
+p { margin:0 0 8px; max-width:72ch }
+.soft { color:var(--soft) }
+.answer { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; margin-bottom:24px }
+.answer b { font-size:52px; line-height:1; font-weight:600 }
+.card { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:18px; margin-bottom:16px }
+.bar { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:10px 0 }
+button, select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--axis); border-radius:6px; padding:5px 11px; cursor:pointer; max-width:100% }
+button[aria-pressed=true] { border-color:var(--ink); font-weight:600 }
+:focus-visible { outline:2px solid var(--actual); outline-offset:2px }
+.key::before { content:""; display:inline-block; width:18px; height:3px; border-radius:2px; margin-right:7px; vertical-align:middle; background:var(--c) }
+svg { display:block; width:100%; height:auto; touch-action:pan-y }
+svg text { fill:var(--soft); font-size:12px; font-family:inherit }
+.life { fill:none; stroke-width:1; opacity:.2 }
+.median { fill:none; stroke-width:2.5; stroke-linecap:round }
+.picked { fill:none; stroke-width:3; stroke-linejoin:round }
+.dim .life { opacity:.07 } .dim .median { opacity:.3 }
+.story { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:4px 24px; min-height:96px }
+.scroll { overflow-x:auto }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums }
+th,td { text-align:left; padding:5px 14px 5px 0; border-bottom:1px solid var(--grid); vertical-align:top }
+details { margin-top:10px } summary { cursor:pointer }
+a { color:inherit } li { margin-bottom:8px; overflow-wrap:anywhere }
+</style>
+<main>
+  <h1 id="claim"></h1>
+  <div class="answer"><b id="p"></b><div><strong id="label"></strong><div class="soft" id="range"></div></div></div>
+  <div class="bar" id="models"></div>
+  <section class="card" id="paths">
+    <h2 id="pathtitle"></h2>
+    <p class="soft">Each thin line is one life that could have happened. Move over the lines to follow one life in both versions. A few extreme lives leave the frame.</p>
+    <div class="bar">
+      <button data-show="both" aria-pressed="true">Both</button>
+      <button data-show="actual" aria-pressed="false">As lived</button>
+      <button data-show="other" aria-pressed="false">Other decision</button>
+      <span class="key" style="--c:var(--actual)">as lived</span><span class="key" style="--c:var(--other)">other decision</span>
+      <span class="soft">thick line: the middle of all lives</span>
+    </div>
+    <svg id="lines" viewBox="0 0 1000 440" role="img" aria-label="Possible lives over time"></svg>
+  </section>
+  <section class="card">
+    <div class="bar" style="margin-top:0"><h2 id="who"></h2><button id="next">Show another life</button></div>
+    <div class="story" id="story"></div>
+  </section>
+  <section class="card">
+    <h2 id="endtitle"></h2>
+    <p class="soft">Share of all 20,000 worlds, after keeping those that fit the known facts. The outer bars include everything beyond them.</p>
+    <svg id="ends" viewBox="0 0 1000 250" role="img" aria-label="Where all the lives end up"></svg>
+    <details><summary>The numbers as a table</summary><div class="scroll" id="table"></div></details>
+  </section>
+  <section class="card"><h2>What moves the answer</h2><div class="scroll" id="moves"></div></section>
+  <section class="card" id="words"></section>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id), pct = x => Math.round(100 * x) + '%';
+const words = s => String(s).replaceAll('_', ' ');
+const num = (x, unit) => (Math.abs(x) >= 1e4 ? Intl.NumberFormat('en', {notation:'compact', maximumFractionDigits:1})
+  : Intl.NumberFormat('en', {maximumSignificantDigits:3})).format(x) + (unit ? ' ' + unit : '');
+// All text goes in as text, never as HTML: some of it was copied from web pages.
+const el = (tag, text, attrs = {}, parent) => { const e = document.createElement(tag); if (text != null) e.textContent = text;
+  for (const k in attrs) e.setAttribute(k, attrs[k]); parent?.append(e); return e };
+const svg = (tag, attrs, parent, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e };
+const title = (name, unit) => words(name) + (unit && unit !== words(name) ? ` (${unit})` : '');
+const table = (into, head, rows) => { into.replaceChildren(); const t = el('table', null, {}, into), h = el('tr', null, {}, t);
+  head.forEach(x => el('th', x, {}, h)); rows.forEach(r => { const tr = el('tr', null, {}, t); r.forEach(x => el('td', x, {}, tr)) }) };
+const COLOR = {actual:'var(--actual)', other:'var(--other)'}, NAME = {actual:'As lived', other:'Other decision'};
+const scale = (a, b, c, d) => x => c + (x - a) / ((b - a) || 1) * (d - c);
+const ticks = (a, b, n = 5) => { const raw = (b - a) / n || 1, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].map(k => k * m).find(k => k >= raw);
+  const out = []; for (let x = Math.ceil(a / s) * s; x <= b + s / 1e6; x += s) out.push(+x.toPrecision(10)); return out };
+let P, picked = 0, show = 'both', X, Y;
+
+function drawLines() {
+  $('paths').hidden = !P.plot; if (!P.plot) return;
+  $('pathtitle').textContent = title(P.plot, P.unit) + ' over time';
+  const all = P.lives.flatMap(l => [...l.actual, ...l.other]).sort((a, b) => a - b), at = q => all[Math.round(q * (all.length - 1))];
+  let lo = at(.005), hi = at(.985); if (lo === hi) { lo -= 1; hi += 1 }
+  const s = $('lines'); s.replaceChildren();
+  X = scale(P.x[0], P.x.at(-1), 62, 985); Y = scale(lo, hi, 410, 14);
+  const clip = svg('clipPath', {id:'area'}, svg('defs', {}, s)); svg('rect', {x:62, y:6, width:926, height:406}, clip);
+  for (const v of ticks(lo, hi)) { svg('line', {x1:62, x2:985, y1:Y(v), y2:Y(v), stroke:'var(--grid)'}, s);
+    svg('text', {x:54, y:Y(v) + 4, 'text-anchor':'end'}, s, num(v)) }
+  svg('line', {x1:62, x2:985, y1:412, y2:412, stroke:'var(--axis)'}, s);
+  for (const v of ticks(P.x[0], P.x.at(-1), 7)) svg('text', {x:X(v), y:431, 'text-anchor':'middle'}, s, String(v));
+  const g = svg('g', {id:'bundle', 'clip-path':'url(#area)'}, s);
+  const path = ys => ys.map((y, i) => (i ? 'L' : 'M') + X(P.x[i]).toFixed(1) + ' ' + Y(y).toFixed(1)).join('');
+  for (const l of P.lives) for (const k of ['actual', 'other']) if (show === 'both' || show === k) svg('path', {d:path(l[k]), class:'life', stroke:COLOR[k]}, g);
+  for (const k of ['actual', 'other']) if (show === 'both' || show === k) svg('path', {d:path(P['band_' + k].map(q => q[1])), class:'median', stroke:COLOR[k]}, g);
+  svg('g', {id:'chosen', 'clip-path':'url(#area)'}, s);
+}
+function pick(i, follow) {
+  picked = i; const l = P.lives[i], chosen = $('chosen');
+  if (P.plot && chosen) { chosen.replaceChildren(); $('bundle').classList.toggle('dim', follow);
+    if (follow) for (const k of ['actual', 'other']) svg('path', {d:l[k].map((y, j) => (j ? 'L' : 'M') + X(P.x[j]) + ' ' + Y(y)).join(''), class:'picked', stroke:COLOR[k]}, chosen) }
+  $('who').textContent = `One of these lives (${i + 1} of ${P.lives.length})`;
+  const s = $('story'); s.replaceChildren();
+  const line = (k, v) => { const d = el('div', null, {}, s); el('span', k + ': ', {class:'soft'}, d); el('span', v, {}, d) };
+  line('as lived, ' + words(P.outcome), num(l.end[0], P.outcome_unit)); line('other decision, ' + words(P.outcome), num(l.end[1], P.outcome_unit));
+  line('the claim is', l.holds ? 'true in this life' : 'false in this life');
+  for (const k in l.luck) line(words(k), typeof l.luck[k] === 'string' ? l.luck[k] : num(l.luck[k]));
+}
+function drawEnds() {
+  $('endtitle').textContent = 'Where the lives end up: ' + title(P.outcome, P.outcome_unit);
+  const s = $('ends'), n = P.ends.actual.length, top = Math.max(...P.ends.actual, ...P.ends.other); s.replaceChildren();
+  const x = scale(P.edges[0], P.edges.at(-1), 62, 985), y = scale(0, top, 215, 14);
+  for (const v of ticks(0, top, 3)) { svg('line', {x1:62, x2:985, y1:y(v), y2:y(v), stroke:'var(--grid)'}, s); svg('text', {x:54, y:y(v) + 4, 'text-anchor':'end'}, s, +(100 * v).toFixed(1) + '%') }
+  for (let i = 0; i < n; i++) { const a = x(P.edges[i]), w = x(P.edges[i + 1]) - a;
+    ['actual', 'other'].forEach((k, j) => { const h = 215 - y(P.ends[k][i]); if (h <= 0) return;
+      svg('rect', {x:a + 1 + j * (w / 2), y:215 - h, width:Math.max(w / 2 - 2, 1), height:h, rx:Math.min(2, h / 2), fill:COLOR[k]}, s) });
+    svg('title', {}, svg('rect', {x:a, y:10, width:w, height:205, fill:'transparent'}, s),
+      `${num(P.edges[i], P.outcome_unit)} to ${num(P.edges[i + 1], P.outcome_unit)}\nas lived ${(100 * P.ends.actual[i]).toFixed(1)}%\nother decision ${(100 * P.ends.other[i]).toFixed(1)}%`) }
+  svg('line', {x1:62, x2:985, y1:215, y2:215, stroke:'var(--axis)'}, s);
+  for (const v of ticks(P.edges[0], P.edges.at(-1), 7)) svg('text', {x:x(v), y:235, 'text-anchor':'middle'}, s, num(v));
+  table($('table'), [words(P.outcome), '1 in 10 lives is below', 'middle', '1 in 10 lives is above'],
+    ['actual', 'other'].map(k => [NAME[k], ...P.end_quantiles[k].map(v => num(v, P.outcome_unit))]));
+}
+function choose(i) {
+  P = D.programs[i]; picked = 0; $('models').replaceChildren();
+  el('span', 'Models that answered:', {class:'soft'}, $('models'));
+  D.programs.forEach((p, j) => { const b = el('button', `${words(p.name)}: ${pct(p.p_claim)}`, {'aria-pressed':i === j}, $('models')); b.onclick = () => choose(j) });
+  el('p', P.idea, {class:'soft', style:'flex-basis:100%'}, $('models'));
+  drawLines(); drawEnds(); pick(0, false);
+  table($('moves'), ['Unknown', 'P if low', 'P if high', 'Kind', 'From', 'Why this range'],
+    P.influence.map(r => [words(r.input), pct(r.p_if_low), pct(r.p_if_high), r.uncertainty === 'luck' ? 'luck' : 'could be found out', r.basis, P.why[r.input] || '']));
+}
+const svgPoint = e => { const r = $('lines').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 440] };
+$('lines').onpointermove = e => { const [px, py] = svgPoint(e); if (px < 62 || px > 985) return;
+  const f = Math.max(0, Math.min(P.x.length - 1, (px - 62) / 923 * (P.x.length - 1))), i = Math.min(Math.floor(f), P.x.length - 2);
+  let best = 1e9, who = 0; P.lives.forEach((l, j) => ['actual', 'other'].forEach(k => { if (show !== 'both' && show !== k) return;
+    const d = Math.abs(Y(l[k][i] + (f - i) * (l[k][i + 1] - l[k][i])) - py); if (d < best) { best = d; who = j } })); pick(who, true) };
+$('lines').onpointerleave = () => pick(picked, false);
+$('next').onclick = () => pick((picked + 1) % P.lives.length, true);
+document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { show = b.dataset.show;
+  document.querySelectorAll('[data-show]').forEach(c => c.setAttribute('aria-pressed', c === b)); drawLines(); pick(picked, false) });
+
+document.title = 'Possible lives'; $('claim').textContent = D.claim; $('p').textContent = pct(D.p_claim); $('label').textContent = D.label.toLowerCase();
+$('range').textContent = `chance that the claim is true; ${pct(D.low)} to ${pct(D.high)} depending on ${words(D.depends_most_on)}`;
+choose(0);
+const w = $('words');
+if (D.explanation) { el('h2', 'Explanation (written by the model, not computed)', {}, w); el('p', D.explanation, {}, w) }
+const list = (title, items, fill) => { if (!items?.length) return; const d = el('details', null, {}, w); el('summary', `${title} (${items.length})`, {}, d);
+  const u = el('ul', null, {}, d); items.forEach(x => fill(el('li', null, {}, u), x)) };
+list('What you were asked', D.dialogue, (li, x) => { el('div', x.question, {class:'soft'}, li); el('div', x.answer, {}, li) });
+list('Not known', D.not_known, (li, x) => li.append(x));
+list('Evidence', D.evidence, (li, e) => { el('div', e.meaning, {}, li); el('div', `“${e.quote}”`, {class:'soft'}, li);
+  /^https?:/.test(e.url) && el('a', e.url, {href:e.url, rel:'noreferrer'}, li) });
+</script>

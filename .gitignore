@@ -1,0 +1,17 @@
+# private: answers and profiles of real people
+runs/
+.env
+.env.*
+secrets/
+
+# version 1, kept on this machine only
+v1/
+
+# can be rebuilt, and compiled files contain absolute paths
+.venv/
+__pycache__/
+.pytest_cache/
+
+# settings of one machine
+.claude/settings.local.json
+.DS_Store

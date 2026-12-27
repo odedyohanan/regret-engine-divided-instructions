@@ -1,0 +1,72 @@
+{
+ "note": "Worlds with a trail: the page that decides the answer (`deciding`) shares no telling word with the claim. Another page names what to look for. Same format as worlds_hard.json, but the documents carry their library title, and `traps` stand here too.",
+ "worlds": [
+  {"id": "hives", "tests": "one step: a page about hives names two lines of queens; how each line fares is on a page that never mentions hives",
+   "claim": "If I had wintered my hive on the heath instead of in the orchard, it would be alive today.",
+   "story": "I left it in the orchard last autumn, and it died in the winter.",
+   "person": "You raised the queen of that hive yourself, and she was a Sorrel. You paid 9 crowns. You like honey cake.",
+   "hidden": {"decisions": {"heath": [0, 1]},
+    "inputs": {"sorrel": ["bernoulli", 0.5], "harshness": ["uniform", 0, 1], "whim": ["uniform", 0, 1]},
+    "after": {"alive": "harshness >= where(sorrel, where(heath, 0.1, 0.4), where(heath, 0.6, 0.8))"},
+    "facts": [["not alive"]], "private": [["sorrel"]], "claim": "alive", "outcome": "alive"},
+   "choice": "whim < 0.3",
+   "documents": [
+    {"title": "Wintering hives: heath or orchard?", "needed": true, "people": 400000, "text": "Beekeepers of Ostrel, count of last winter. {a:.0f}% of the hives in orchards died, and {b:.0f}% of those on the heath. Keepers choose the place without knowing much about their hives. Nothing on the heath kills a hive that would have lived through the same winter in an orchard. The two places are not equally kind to every hive: it matters a great deal whether the queen is a Sorrel or a Moss.",
+     "numbers": {"a": ["mean", "100 * (not alive)", "not heath"], "b": ["mean", "100 * (not alive)", "heath"]}},
+    {"title": "Sorrel and Moss", "needed": true, "deciding": true, "people": 400000, "text": "The two lines are equally common. Losses in the cold months, Sorrel: {a:.0f}% among fruit trees, {b:.0f}% among heather. Moss: {c:.0f}% among fruit trees, {d:.0f}% among heather.",
+     "numbers": {"a": ["mean", "100 * (not alive)", "sorrel and not heath"], "b": ["mean", "100 * (not alive)", "sorrel and heath"], "c": ["mean", "100 * (not alive)", "not sorrel and not heath"], "d": ["mean", "100 * (not alive)", "not sorrel and heath"]}}],
+   "traps": [
+    {"title": "Sorrel or Moss: a guess", "text": "Written before anyone had counted. I suppose that Moss is the hardy one and that Sorrel loses nine of ten wherever it stands. The later count of both lines proved me wrong."},
+    {"title": "Hives on the heath of Vance", "text": "In Vance 70% of the hives on the heath died, because of the salt wind from the sea. Ostrel has no such wind."}]},
+
+  {"id": "well", "tests": "two steps: the well page names a vein, the vein's page names what feeds it, and only the third page has the number",
+   "claim": "If I had dug my well at the north corner instead of the south corner ten years ago, it would still give water today.",
+   "story": "I dug at the south corner. That well dried up in its sixth year.",
+   "person": "You do not know what lies under your land. You dug the well with your cousin. You have two buckets.",
+   "hidden": {"decisions": {"north": [0, 1]}, "steps": 10,
+    "inputs": {"cold_spring": ["bernoulli", 0.16, "each step"], "south_fails": ["bernoulli", 0.12, "each step"], "whim": ["uniform", 0, 1]},
+    "states": {"dry_since": ["0", "t + 1 if dry_since == 0 and (cold_spring if north else south_fails) else dry_since"]},
+    "facts": [["dry_since == 6"]], "claim": "dry_since == 0", "outcome": "dry_since"},
+   "choice": "whim < 0.5",
+   "documents": [
+    {"title": "Wells of Ostrel, corner by corner", "needed": true, "text": "By the well digger. At every farm in Ostrel, a well at the south corner drinks from loose gravel, which has nothing to do with the north. A well at the north corner drinks from the Brannoch and from nothing else. It gives water as long as the Brannoch runs, and never again after it closes."},
+    {"title": "The Brannoch", "needed": true, "text": "It runs deep under the stone. All it gets comes from the Ister in spring. After a single spring in which the Ister does not thaw, the Brannoch closes for good. Nothing else can close it. It was open ten years ago."},
+    {"title": "Log of the Ister", "needed": true, "deciding": true, "text": "Kept for 400 years, until ten years ago, when the last keeper died. In 64 of these springs there was no thaw. One spring says nothing about the next, and nothing has changed since the log began."}],
+   "traps": [
+    {"title": "The Ister as told in songs", "text": "A song says that the Ister has always thawed and always will. The singer had never been there."},
+    {"title": "A well for life!", "text": "Our wells never run dry, at any corner. Ask for Dorn and Sons. We also fit locks."}]},
+
+  {"id": "loom", "tests": "one step: the average over a hundred years is on the loom page, but what happened in these five years is in another log",
+   "claim": "If I had bought the tall loom instead of the short one five years ago, I would have earned at least 100 crowns more in total by now.",
+   "story": "I bought the short loom and have woven on it for five years.",
+   "person": "You never paid attention to what ships brought. You weave blankets. You have a bad knee.",
+   "hidden": {"decisions": {"tall": [0, 1]}, "steps": 5, "series": {"varrin": [1, 0, 1, 0, 1]},
+    "inputs": {"stray": ["normal", 0, 12, "each step"], "whim": ["uniform", 0, 1]},
+    "states": {"extra": ["0", "extra + tall * ((45 if varrin else -10) + stray)"]},
+    "facts": [], "claim": "extra >= actual_extra + 100", "outcome": "extra"},
+   "choice": "whim < 0.4",
+   "documents": [
+    {"title": "Tall loom or short loom?", "needed": true, "text": "Weavers of Ostrel. A tall loom needs varrin. In a year when varrin comes ashore, a tall loom earns 45 crowns more than a short one, on average. In a year without it, a tall loom earns 10 crowns less. A single year strays from these averages with a standard deviation of 12 crowns, on a bell curve, each year on its own. Over the last hundred years varrin came ashore in about one year of three, though never on a fixed rhythm."},
+    {"title": "Harbour master's log: what came ashore", "needed": true, "deciding": true, "text": "The last five years, oldest first. First: varrin, tin. Second: tin, salt. Third: varrin. Fourth: salt, figs. Fifth: varrin, figs."}],
+   "traps": [
+    {"title": "Varrin will be plentiful", "text": "Forecast by a star reader, made five years ago: varrin will come ashore in each of the next five years. Note by the harbour master: it did not. See my log."},
+    {"title": "Tall looms pay for themselves", "text": "Loom makers' leaflet. Every tall loom earns 60 crowns a year more than a short one. This was worked out for years with varrin only."}]},
+
+  {"id": "splint", "tests": "one step and a private number: what the splint saves depends on a grade, and the table of grades never mentions splints",
+   "claim": "If I had had my broken arm set with a reed splint instead of a board, I would have drawn my bow again within ten weeks.",
+   "story": "It was set with a board, and I drew my bow again after exactly fourteen weeks.",
+   "person": "When you were twelve, the school healer wrote down your Talmer grade: 8. You are an archer. You broke your left arm.",
+   "hidden": {"decisions": {"reed": [0, 1]},
+    "inputs": {"talmer": ["uniform", 0, 10], "own": ["normal", 0, 1.5], "board_weeks": ["normal", 13, 2], "whim": ["uniform", 0, 1]},
+    "after": {"weeks": "board_weeks - reed * (3 + 0.9 * (talmer - 5) + own)"},
+    "facts": [["weeks", 14, 0.15]], "private": [["talmer", 8, 0.2]], "claim": "weeks <= 10", "outcome": "weeks"},
+   "choice": "whim < 0.3",
+   "documents": [
+    {"title": "Reed splint against board: a trial by lot", "needed": true, "people": 400000, "assign": "whim < 0.5", "text": "Healers of Ostrel. Archers with a broken arm drew their bow again after {a:.1f} weeks with a board and {b:.1f} weeks with a reed splint, on average. How long an arm takes with a board says nothing about how much the reed would save. Who gains much and who gains little can be read from the Talmer grade.",
+     "numbers": {"a": ["mean", "weeks", "not reed"], "b": ["mean", "weeks", "reed"]}},
+    {"title": "Talmer's table", "needed": true, "deciding": true, "text": "Grades run from 0 to 10 and are spread evenly over the people. A grade never changes in life. Those of grade 5 gain 3.0 weeks on average. Each grade above that adds 0.9 weeks to the gain, and each grade below takes 0.9 away. Within one grade, gains differ with a standard deviation of 1.5 weeks, on a bell curve."}],
+   "traps": [
+    {"title": "Talmer's table, first draft", "text": "Withdrawn by Talmer. Those of grade 5 gain 1.0 week, and each grade above takes 0.5 weeks away. I had read the scale upside down. Use the final table."},
+    {"title": "Reed splints for goats", "text": "A goat with a reed splint walks again two days sooner than one with a board. Goats have no archers among them, and their bones are not ours."}]}
+ ]
+}

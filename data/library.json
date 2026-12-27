@@ -1,0 +1,70 @@
+{
+ "note": "One library for the 8 hard worlds. Their studies are in worlds_hard.json; `studies` gives each a library title and an opening line, and says whether the right answer needs it. `traps` look useful but are old, withdrawn, about another town, or written to sell something. Each says so somewhere in its text. The documents of the 12 easy worlds are on the shelves too, as pages about something else.",
+ "town": "Ostrel",
+ "worlds": {
+  "stall": {
+   "studies": [
+    {"title": "A safe living: ten happy stallholders", "opening": "Merchants' pamphlet, Ostrel, this year.", "needed": false},
+    {"title": "Three years of the guild's own lantern stalls", "opening": "Guild of Ostrel, yearbook. How far single places and single months stray from these averages is in the clerk's notes on takings.", "needed": true},
+    {"title": "The clerk's notes on how takings vary", "opening": "Guild of Ostrel, for internal use. About the stalls in the yearbook.", "needed": true}],
+   "traps": [
+    {"title": "What a lantern stall costs", "text": "Guild of Ostrel, printed twenty years ago. A lantern stall costs 5 crowns a month to run. Since the market rent was doubled the guild prints costs in its yearbook instead."},
+    {"title": "Lantern stalls, month by month", "text": "Port of Vance. In our port the ships buy from the first day. Average takings of a lantern stall: 6.1 crowns in month 1, 7.9 in month 3, 9.0 in month 6 and 10.4 from month 12. Costs are 8 crowns a month. Inland towns have no such trade."}]},
+  "cistern": {
+   "studies": [
+    {"title": "The rain keeper's book", "opening": "Kept in Ostrel for many years, up to today.", "needed": true},
+    {"title": "How a cistern fills and runs dry", "opening": "By the cistern maker of Ostrel. About a household that uses 3 barrels a month.", "needed": true}],
+   "traps": [
+    {"title": "Rain and roofs", "text": "Vance, on the coast. A roof collects 6.20 barrels in an average wet month and 2.90 in an average dry month. The natural logarithm of a month's catch has a standard deviation of 0.30. The sea makes our rain steady; behind the hills it is not."},
+    {"title": "Never dry again!", "text": "Buy the 14-barrel cistern. Not one of our customers has told us that it ran dry. Order at the sign of the blue bucket."}]},
+  "salve": {
+   "studies": [
+    {"title": "Gorse salve against marsh rash: a trial in the hills", "opening": "Healers' college of Ostrel, which lies in the hills.", "needed": true},
+    {"title": "Gorse salve against marsh rash: a trial in the marshes", "opening": "Healers' college of Low Fen.", "needed": true},
+    {"title": "Census of blood", "opening": "Counted in every village of the hills and the marshes.", "needed": true},
+    {"title": "The apothecary's herbal: gorse", "opening": "On gorse, and on marsh rash.", "needed": false}],
+   "traps": [
+    {"title": "Amber and grey: first count", "text": "Withdrawn. In the hills 45% have amber blood, in the marshes 40%. The counters mixed up the baskets from the two regions, so we counted everyone again for the census."},
+    {"title": "Marsh rash cured in a week", "text": "Mother Hale's gorse salve clears any marsh rash 9 days sooner, whoever you are. Three crowns a jar. Letters from 14 grateful customers can be seen in the shop."}]},
+  "guild": {
+   "studies": [
+    {"title": "News: how many became masters", "opening": "The town crier of Ostrel, this year.", "needed": false},
+    {"title": "Promotions after ten years, by entrance mark", "opening": "Archive of the glass and salt guilds of Ostrel, under the present rules.", "needed": true},
+    {"title": "How the boards decide", "opening": "A board member of the glass guild of Ostrel remembers.", "needed": true}],
+   "traps": [
+    {"title": "Glass guild: masters by entrance mark", "text": "Archive of Ostrel, thirty years ago, before the reform of the boards. Masters after ten years in the glass guild: 3% of those with a mark from 35 to 45, 9% from 45 to 55 and 22% from 55 to 65. In those days the guild allowed only one new master a year. The reform ended that."},
+    {"title": "Becoming a master in the glass guild", "text": "Glass guild of Vance. Our guild has a board every second year, and two promotions are enough to become a master. 71% of our people are masters after ten years."}]},
+  "lock": {
+   "studies": [
+    {"title": "Latch or brass lock?", "opening": "Leaflet of the locksmiths of Ostrel, with numbers checked by the town.", "needed": true},
+    {"title": "The brass lock trial", "opening": "Town of Ostrel.", "needed": true},
+    {"title": "Windows at night", "opening": "Report of the night watch of Ostrel.", "needed": true}],
+   "traps": [
+    {"title": "An earlier trial of brass locks", "text": "Town of Ostrel, forty years ago. Homes with a brass lock had 1.1 burglaries in eight years, homes with a latch 1.2. The locks of that time had a tin core and gave way to a kick. They are no longer made."},
+    {"title": "Sleep well behind brass", "text": "Nine of ten burglars walk away from our brass lock. Windows? Do not worry about windows. Fitted within the day by Dorn and Sons."}]},
+  "wool": {
+   "studies": [
+    {"title": "Market book of Ostrel: wool", "opening": "Copied from the book today.", "needed": true},
+    {"title": "What happens to wool in a barn", "opening": "By the wool inspector of Ostrel.", "needed": true},
+    {"title": "A neighbour on wool", "opening": "Heard at the well in Ostrel.", "needed": false}],
+   "traps": [
+    {"title": "Wool prices of the last twelve years", "text": "Market of Vance, where the wool is of the long kind. Oldest first: 14, 14, 15, 15, 17, 16, 18, 18, 19, 19, 20, 21 crowns a sack."},
+    {"title": "Storing wool: advice", "text": "By the inspector before the present one, Ostrel. Wool keeps for ever and loses nothing. Correction by the present inspector: my predecessor never weighed a sack. See my own report on barns."}]},
+  "baths": {
+   "studies": [
+    {"title": "The hot baths and the aching back", "opening": "By the director of the hot baths near Ostrel.", "needed": true},
+    {"title": "Who comes back at the end of the season", "opening": "Notes of the gatekeeper of the hot baths near Ostrel.", "needed": true},
+    {"title": "Visits to guests who stayed away", "opening": "By a travelling clerk, about the hot baths near Ostrel and people with an aching back.", "needed": true}],
+   "traps": [
+    {"title": "The baths of Vance and the back", "text": "Vance has cold baths. Of all our guests with an aching back, 20% healed within the season, old and young alike. We have never tried hot water."},
+    {"title": "Come to the hot baths!", "text": "Nine of ten guests leave our hot baths near Ostrel with a straight back. Rooms from 2 crowns. The nine of ten were counted on the day they left, before the pain had time to return."}]},
+  "race": {
+   "studies": [
+    {"title": "Ridge race: results", "opening": "Ostrel, all recent years together.", "needed": false},
+    {"title": "Ten weeks or sixteen: my runners", "opening": "By a coach in Ostrel, about the ridge race.", "needed": true},
+    {"title": "Ankles", "opening": "By the bone setter of Ostrel, about people who trained for the ridge race.", "needed": true}],
+   "traps": [
+    {"title": "Longer training pays", "text": "By a coach in Vance, about the harbour race, which is flat and takes about 50 minutes. My runners were 2.1 minutes faster after sixteen weeks than after ten."},
+    {"title": "Does longer training injure?", "text": "By a pupil of the bone setter, Ostrel. I asked 12 runners at the inn after the race. None was injured, whether they trained ten weeks or sixteen. My teacher points out that the injured were not at the inn, and that I should have used the notes on ankles."}]}
+ }
+}
